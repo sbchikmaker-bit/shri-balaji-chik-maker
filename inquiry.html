@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Best Price - Shri Balaji Chik Maker</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* --- Inquiry Page Specific Custom Layout --- */
+        .inquiry-section {
+            padding: 40px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .inquiry-card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            border: 2px solid #efefef;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .inquiry-header h2 {
+            font-size: 24px;
+            color: #111;
+            margin-bottom: 5px;
+            text-align: left;
+        }
+
+        .inquiry-header p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        /* Form Layout Grid */
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-col label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 8px;
+        }
+
+        .form-col label span {
+            color: #e9d3d1;
+        }
+
+        /* Input specific layout to match image_7cb0fd.png */
+        .inquiry-card input, 
+        .inquiry-card select, 
+        .inquiry-card textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+            background-color: #f0f4f9; /* Light blueish tint from image */
+            color: #e2b5b5;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .inquiry-card input:focus, 
+        .inquiry-card select:focus, 
+        .inquiry-card textarea:focus {
+            border-color: #1b7339;
+            background-color: #ffffff;
+        }
+
+        .inquiry-card textarea {
+            background-color: #ffffff; /* White background for notes as per image */
+            height: 80px;
+        }
+
+        /* Large Button Style */
+        .submit-btn-large {
+            width: 100%;
+            background-color: #3b8e4e; /* Matte green from image_7cb0fd.png */
+            color: white;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .submit-btn-large:hover {
+            background-color: #2d6f3c;
+        }
+
+        /* Responsive Design for Form Rows */
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .inquiry-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- REFRESHED PREMIUM NAVBAR -->
+<nav class="navbar">
+    <div class="logo">Shri Balaji Chik Maker</div>
+    
+    <!-- Mobile Hamburger Button (Computer me automatic chhip jayega) -->
+    <button class="menu-toggle" onclick="toggleMobileMenu()">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <!-- Menu Links and Desktop CTA Button -->
+    <div class="nav-container" id="navLinks">
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gellery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <!-- Yeh button computer me side me rahega aur mobile menu ke andar chala jayega -->
+        <a href="inquiry.html" class="btn nav-btn">Get Best Price</a>
+    </div>
+</nav>
+
+    <!-- INQUIRY FORM SECTION -->
+    <div class="inquiry-section">
+        <div class="inquiry-card">
+            <div class="inquiry-header">
+                <h2>Get Best Price</h2>
+                <p>Fill the form below and we'll get back to you within 24 hours</p>
+            </div>
+
+            <form action="#" method="POST" style="box-shadow: none; padding: 0; max-width: 100%;">
+                
+                <!-- Name Field -->
+                <div class="form-row">
+                    <div class="form-col">
+                        <label>Your Name <span>*</span></label>
+                        <input type="text" placeholder="Naveen" required>
+                    </div>
+                </div>
+
+                <!-- Mobile Number -->
+                <div class="form-row">
+                    <div class="form-col">
+                        <label>Mobile Number <span>*</span></label>
+                        <input type="tel" placeholder="09911836784" required>
+                    </div>
+                </div>
+
+                <!-- Email Address -->
+                <div class="form-row">
+                    <div class="form-col">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="seenukumar320@gmail.com">
+                    </div>
+                </div>
+
+                <!-- City & State Row -->
+                <div class="form-row">
+                    <div class="form-col">
+                        <label>City</label>
+                        <input type="text" placeholder="Gurugram">
+                    </div>
+                    <div class="form-col">
+                        <label>State</label>
+                        <input type="text" placeholder="Haryana">
+                    </div>
+                </div>
+
+                <!-- Product Dropdown -->
+                <div class="form-row">
+                    <div class="form-col">
+                        <label>Product Required</label>
+                        <select>
+                            <option value="" disabled selected>Select Product</option>
+                            <option value="bamboo-hut">Bamboo Hut</option>
+                            <option value="bamboo-chick">Bamboo Chick</option>
+                            <option value="jafri">Jafri Fencing</option>
+                            <option value="custom">Custom Design</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Width, Height & Quantity Row -->
+                <div class="form-row">
+                    <div class="form-col">
+                        <label>Width</label>
+                        <input type="number" placeholder="5">
+                    </div>
+                    <div class="form-col">
+                        <label>Height</label>
+                        <input type="number" placeholder="8">
+                    </div>
+                    <div class="form-col">
+                        <label>Quantity</label>
+                        <input type="number" placeholder="8">
+                    </div>
+                </div>
+
+                <!-- Additional Requirements -->
+                <div class="form-row">
+                    <div class="form-col">
+                        <label>Additional Requirements</label>
+                        <textarea placeholder="Enter any specific requirements here..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn-large">Get Best Price</button>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Shri Balaji Chik Maker</h3>
+                <p>Specialists in bamboo huts, chicks, fencing and custom projects.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html"><i class="fa-solid fa-angle-right"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fa-solid fa-angle-right"></i> About</a></li>
+                    <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> Services</a></li>
+                    <li><a href="gellery.html"><i class="fa-solid fa-angle-right"></i> Gallery</a></li>
+                    <li><a href="contact.html"><i class="fa-solid fa-angle-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Our Services</h3>
+                <ul>
+                    <li><a href="services.html"><i class="fa-solid fa-circle-check"></i> Bamboo Huts</a></li>
+                    <li><a href="services.html"><i class="fa-solid fa-circle-check"></i> Chicks Supply</a></li>
+                    <li><a href="services.html"><i class="fa-solid fa-circle-check"></i> Fencing Solutions</a></li>
+                    <li><a href="services.html"><i class="fa-solid fa-circle-check"></i> Custom Projects</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Info</h3>
+                <ul class="contact-info">
+                    <li><i class="fa-solid fa-phone"></i> +91 9911836784</li>
+                    <li><i class="fa-solid fa-envelope"></i> info@balajichikmaker.com</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Gurgaon, Haryana</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Shri Balaji Chik Maker | All Rights Reserved
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

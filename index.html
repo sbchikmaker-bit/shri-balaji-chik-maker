@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shri Balaji Chik Maker - Premium Bamboo Huts</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* --- Page Specific Layout Customizations --- */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            background: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1400') center/cover;
+            position: relative;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            color: #ffffff;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+            color: #f0f4f1;
+        }
+
+        /* --- Home CTA Styling --- */
+        .cta {
+            background: #ffffff;
+            text-align: center;
+            padding: 60px 20px;
+            margin: 60px auto;
+            max-width: 1000px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+
+        .cta h2 {
+            font-size: 32px;
+            color: #1b7339;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            font-size: 16px;
+            color: #555;
+            max-width: 650px;
+            margin: 0 auto 25px auto;
+            line-height: 1.6;
+        }
+
+        @media(max-width:768px){
+            .hero h1 {
+                font-size: 34px;
+            }
+            .hero p {
+                font-size: 16px;
+            }
+            .cta h2 {
+                font-size: 24px;
+            }
+            .cta {
+                margin: 30px 20px;
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- REFRESHED PREMIUM NAVBAR -->
+<nav class="navbar">
+    <div class="logo">Shri Balaji Chik Maker</div>
+    
+    <!-- Mobile Hamburger Button (Computer me automatic chhip jayega) -->
+    <button class="menu-toggle" onclick="toggleMobileMenu()">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <!-- Menu Links and Desktop CTA Button -->
+    <div class="nav-container" id="navLinks">
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gellery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <!-- Yeh button computer me side me rahega aur mobile menu ke andar chala jayega -->
+        <a href="inquiry.html" class="btn nav-btn">Get Best Price</a>
+    </div>
+</nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Premium Bamboo Huts Crafted for Modern Living</h1>
+            <p>Custom Bamboo Huts, Bamboo Chicks, Jafri, Fencing & Installation Services for Homes, Resorts and Commercial Spaces.</p>
+            <a href="contact.html" class="btn">Get Free Quote</a>
+        </div>
+    </section>
+
+    <section class="cta">
+        <h2>Looking for a Custom Bamboo Structure?</h2>
+        <p>Contact Shri Balaji Chik Maker today and get a free consultation for your bamboo hut, chick, fencing or cottage project.</p>
+        <a href="contact.html" class="btn">Get Free Quote</a>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Shri Balaji Chik Maker</h3>
+                <p>Specialists in bamboo huts, chicks, fencing and custom projects.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html"><i class="fa-solid fa-angle-right"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fa-solid fa-angle-right"></i> About</a></li>
+                    <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> Services</a></li>
+                    <li><a href="gellery.html"><i class="fa-solid fa-angle-right"></i> Gallery</a></li>
+                    <li><a href="contact.html"><i class="fa-solid fa-angle-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Our Services</h3>
+                <ul>
+                    <li><a href="services.html"><i class="fa-solid fa-circle-check"></i> Bamboo Huts</a></li>
+                    <li><a href="services.html"><i class="fa-solid fa-circle-check"></i> Chicks Supply</a></li>
+                    <li><a href="services.html"><i class="fa-solid fa-circle-check"></i> Fencing Solutions</a></li>
+                    <li><a href="services.html"><i class="fa-solid fa-circle-check"></i> Custom Projects</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Info</h3>
+                <ul class="contact-info">
+                    <li><i class="fa-solid fa-phone"></i> +91 98XXXXXXXX</li>
+                    <li><i class="fa-solid fa-envelope"></i> info@balajichikmaker.com</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Gurgaon, Haryana</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; <span id="current-year"></span> Shri Balaji Chik Maker | All Rights Reserved
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

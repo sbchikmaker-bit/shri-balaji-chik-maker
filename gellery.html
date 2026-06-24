@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Shri Balaji Chik Maker</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Global External Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* --- Page Specific Layout Customizations --- */
+        .hero {
+            background-color: #1b7339;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            color: #ffffff;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            max-width: 800px;
+            margin: auto;
+            line-height: 1.8;
+            color: #e2f0e7;
+            font-size: 16px;
+        }
+
+        .gallery-section {
+            padding: 60px 8%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- Category Filter Bar --- */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            padding: 10px 22px;
+            background: #ffffff;
+            border: 2px solid #e2f0e7;
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #1b7339;
+            border-color: #1b7339;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(27, 115, 57, 0.2);
+        }
+
+        /* --- Strict 3-Column Grid --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 1 Line me exact 3 items */
+            gap: 30px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+            background: #ffffff;
+            padding: 12px;
+            transition: all 0.4s ease;
+            display: block; /* Custom JS elements mapping toggles safely */
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+
+        .img-wrapper {
+            overflow: hidden;
+            border-radius: 8px;
+            height: 240px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.06);
+        }
+
+        .item-info {
+            padding: 15px 5px 5px 5px;
+        }
+
+        .item-info h3 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .item-info p {
+            font-size: 13px;
+            color: #777;
+        }
+
+        /* --- CTA Section --- */
+        .cta-section {
+            background-color: #1b7339;
+            color: white;
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .cta-section h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .cta-section p {
+            font-size: 16px;
+            color: #e2f0e7;
+            max-width: 600px;
+            margin: 0 auto 25px auto;
+        }
+
+        @media (max-width: 992px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr); /* Tablets par 2 items */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 34px;
+            }
+            .gallery-section {
+                padding: 40px 20px;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr; /* Mobile par stack single grid layout */
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- REFRESHED PREMIUM NAVBAR -->
+<nav class="navbar">
+    <div class="logo">Shri Balaji Chik Maker</div>
+    
+    <!-- Mobile Hamburger Button (Computer me automatic chhip jayega) -->
+    <button class="menu-toggle" onclick="toggleMobileMenu()">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <!-- Menu Links and Desktop CTA Button -->
+    <div class="nav-container" id="navLinks">
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gellery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <!-- Yeh button computer me side me rahega aur mobile menu ke andar chala jayega -->
+        <a href="inquiry.html" class="btn nav-btn">Get Best Price</a>
+    </div>
+</nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1>Our Project Gallery</h1>
+        <p>Explore our completed structural work categories. We deliver top-notch eco-friendly setups matching your design needs completely.</p>
+    </section>
+
+    <!-- GALLERY GRID SECTION -->
+    <section class="gallery-section">
+        
+        <!-- Category Filter Tabs (Inspired by your Reference Image) -->
+        <div class="filter-container">
+            <button class="filter-btn active" onclick="filterGallery('all')">All Products</button>
+            <button class="filter-btn" onclick="filterGallery('huts')">Bamboo Huts & Resorts</button>
+            <button class="filter-btn" onclick="filterGallery('blinds')">Roll-up & Window Blinds</button>
+            <button class="filter-btn" onclick="filterGallery('fencing')">Bamboo Fencing</button>
+            <button class="filter-btn" onclick="filterGallery('gazebos')">Gazebos & Roofing</button>
+        </div>
+
+        <!-- Strict 3x3 Grid Layout (9 Products Total) -->
+        <div class="gallery-grid">
+            
+            <!-- Row 1 / Item 1 -->
+            <div class="gallery-item" data-category="huts">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800" alt="Luxury Bamboo Hut Layout">
+                </div>
+                <div class="item-info">
+                    <h3>Premium Bamboo Hut</h3>
+                    <p>Eco-Friendly Living & Cottages</p>
+                </div>
+            </div>
+
+            <!-- Row 1 / Item 2 -->
+            <div class="gallery-item" data-category="blinds">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800" alt="Bamboo Custom Blinds">
+                </div>
+                <div class="item-info">
+                    <h3>Bamboo Roll-Up Blinds</h3>
+                    <p>Natural Premium Window Shading</p>
+                </div>
+            </div>
+
+            <!-- Row 1 / Item 3 -->
+            <div class="gallery-item" data-category="fencing">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1448630360428-65456885c650?w=800" alt="Modern Fencing Solution">
+                </div>
+                <div class="item-info">
+                    <h3>Traditional Bamboo Fencing</h3>
+                    <p>Sturdy Boundaries & Boundary Panels</p>
+                </div>
+            </div>
+
+            <!-- Row 2 / Item 4 -->
+            <div class="gallery-item" data-category="huts">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?w=800" alt="Bamboo Resorts Layout">
+                </div>
+                <div class="item-info">
+                    <h3>Bamboo Luxury Resort Hut</h3>
+                    <p>Spacious Aesthetic Rooftop Build</p>
+                </div>
+            </div>
+
+            <!-- Row 2 / Item 5 -->
+            <div class="gallery-item" data-category="blinds">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=800" alt="Premium Window Blinds Setup">
+                </div>
+                <div class="item-info">
+                    <h3>Classic Window Blinds</h3>
+                    <p>Sun Protection Elegant Chick Work</p>
+                </div>
+            </div>
+
+            <!-- Row 2 / Item 6 -->
+            <div class="gallery-item" data-category="gazebos">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1460317442991-0ec209397118?w=800" alt="Premium Bamboo Gazebo">
+                </div>
+                <div class="item-info">
+                    <h3>Bamboo Gazebo</h3>
+                    <p>Outdoor Sitting Garden Structures</p>
+                </div>
+            </div>
+
+            <!-- Row 3 / Item 7 -->
+            <div class="gallery-item" data-category="gazebos">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=800" alt="Bamboo Roofing Architecture">
+                </div>
+                <div class="item-info">
+                    <h3>Premium Bamboo Roofing</h3>
+                    <p>Weather Resistant Ceiling Protections</p>
+                </div>
+            </div>
+
+            <!-- Row 3 / Item 8 -->
+            <div class="gallery-item" data-category="fencing">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800" alt="Heavy Duty Jafri Fencing">
+                </div>
+                <div class="item-info">
+                    <h3>Strong Jafri Partition</h3>
+                    <p>Lawn Separation & Interior Setup</p>
+                </div>
+            </div>
+
+            <!-- Row 3 / Item 9 -->
+            <div class="gallery-item" data-category="huts">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800" alt="Custom Design Cottage Build">
+                </div>
+                <div class="item-info">
+                    <h3>Econ Cottage Huts</h3>
+                    <p>Custom Made Traditional Houses</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION (CTA) SECTION -->
+    <section class="cta-section">
+        <h2>Want a Similar Bamboo Structure?</h2>
+        <p>Contact Shri Balaji Chik Maker today for tailored high-quality quotes on custom bamboo installations.</p>
+        <a href="contact.html" class="cta-btn">Get Free Quote</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <!-- Col 1: About -->
+            <div class="footer-col">
+                <h3>Shri Balaji Chik Maker</h3>
+                <p>Specialists in bamboo huts, chicks, fencing and custom projects.</p>
+            </div>
+            <!-- Col 2: Quick Links -->
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html"><i class="fa-solid fa-angle-right"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fa-solid fa-angle-right"></i> About</a></li>
+                    <li><a href="services.html"><i class="fa-solid fa-angle-right"></i> Services</a></li>
+                    <li><a href="gellery.html"><i class="fa-solid fa-angle-right"></i> Gallery</a></li>
+                    <li><a href="contact.html"><i class="fa-solid fa-angle-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            <!-- Col 3: Services -->
+            <div class="footer-col">
+                <h3>Our Services</h3>
+                <ul>
+                    <li><a href="services.html"><i class="fa-solid fa-circle-check"></i> Bamboo Huts</a></li>
+                    <li><a href="services.html"><i class="fa-solid fa-circle-check"></i> Chicks Supply</a></li>
+                    <li><a href="services.html"><i class="fa-solid fa-circle-check"></i> Fencing Solutions</a></li>
+                    <li><a href="services.html"><i class="fa-solid fa-circle-check"></i> Custom Projects</a></li>
+                </ul>
+            </div>
+            <!-- Col 4: Contact Info -->
+            <div class="footer-col">
+                <h3>Contact Info</h3>
+                <ul class="contact-info">
+                    <li><i class="fa-solid fa-phone"></i> +91 98XXXXXXXX</li>
+                    <li><i class="fa-solid fa-envelope"></i> info@balajichikmaker.com</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Gurgaon, Haryana</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; <span id="current-year"></span> Shri Balaji Chik Maker | All Rights Reserved
+        </div>
+    </footer>
+
+    <!-- Instant Filter Logic Script Section -->
+    <script>
+        function filterGallery(category) {
+            // Active Tab UI Class Shift logic
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            // Elements Filtration logic
+            const items = document.querySelectorAll('.gallery-item');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.style.display = 'none'; // Element hide toggle
+                    item.style.setProperty('display', 'none', 'important');
+                }
+            });
+        }
+    </script>
+    <!-- Global JavaScript Connection -->
+    <script src="script.js"></script>
+</body>
+</html>
